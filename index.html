@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>LironGraphics, תוכן, סרטונים ואתרים לעסקים</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="סרטונים, פוסטים ואתרים לעסקים. ככה הלקוח רואה אתכם, עוד לפני שהגיע.">
 <link rel="canonical" href="https://lirongraphics.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://lirongraphics.github.io/">
@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/lirongraphics-logo-black.png">
 <link rel="preload" href="fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=8"></head><body>
 <a class="skip" href="#wall">דילוג לתוכן</a>
 <header id="head"><a class="logo" href="#top" aria-label="LironGraphics, לראש העמוד"><img src="img/lirongraphics-logo-black.png" alt="LironGraphics" width="351" height="353"></a>
 <nav aria-label="תפריט"><a href="#services">שירותים</a><a href="#how">איך זה עובד</a><a href="#works">עבודות</a><a href="#about">מי אני</a></nav>
@@ -18,13 +18,13 @@
 
 <main>
 <section id="top" class="day" aria-label="פתיחה"><div class="stage">
-<div class="pic"><canvas id="street" role="img" aria-label="חנות ברחוב ישראלי באור יום, ועל השלט שם העסק"></canvas><div class="ping" id="ping" aria-hidden="true"><span id="pingt"></span><time>21:47</time></div></div>
+<div class="pic" id="street" role="img" aria-label="חנות ברחוב ישראלי. ביום היא פתוחה, בערב היא נסגרת, ועל השלט שם העסק"></div>
+<div class="chat" id="chat"><p class="msg" id="ask1"><small>הודעה מלקוח, 21:47</small>היי, אתם פתוחים מחר?</p><p class="msg re" id="ask2"><small>הסוכן עונה בשם העסק</small>כן, מ-9:00. לשמור לך מקום?</p></div>
 <h1 class="sr">שיראו אתכם</h1>
-<div class="card"><div class="hero" id="b0"><h2>סרטונים, פוסטים ואתרים לעסק שלכם.</h2><p>אני לירון. אני דואג לתוכן, לאתר ולתשובות ללקוחות, ואתם לעסק.</p>
+<div class="card"><div class="hero" id="b0"><h2>אני מכין לעסק שלכם סרטונים, פוסטים ואתרים.</h2><p>אני לירון. אתם מנהלים את העסק, ואני דואג שיראו אתכם ושיענו ללקוחות.</p>
 <label class="sign" id="signbox"><b>רוצים לראות את העסק שלכם על השלט?</b><span class="write"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><input id="name" maxlength="22" autocomplete="off" enterkeyhint="done" placeholder="כתבו כאן את שם העסק"></span></label></div>
-<div class="beat" id="b1"><h2>סגרתם להיום.</h2><p>הלקוחות עדיין מחפשים.</p></div>
-<div class="beat" id="b2"><h2>21:47. מישהו מחפש אתכם.</h2><p>הסוכן עונה לו במקומכם.</p></div></div>
-<a class="down" id="down" href="#wall"><i aria-hidden="true"></i>גללו למטה</a>
+<div class="beat" id="b1"><h2>סגרתם, ולקוח כותב לכם.</h2><p>הסוכן שאני מקים לכם עונה לו מיד, גם בלילה.</p></div></div>
+<a class="down" id="down" href="#wall"><i aria-hidden="true"></i><span><b>גללו למטה</b> ותראו מה קורה בערב</span></a>
 </div></section>
 
 <section id="wall"><div class="w"><div class="say"><h2>מה אני עושה בשביל העסק שלכם</h2><ul class="give"><li><b>סרטונים</b><span>אתם מצלמים בטלפון. אני עורך ומעלה.</span></li><li><b>פוסטים</b><span>אני כותב, מעצב ומעלה לעמוד שלכם.</span></li><li><b>אתרים</b><span>עמוד אחד, אתר שלם או חנות שמוכרת אונליין.</span></li><li><b>סוכן שעונה ללקוחות</b><span>עונה להודעות גם כשסגרתם.</span></li></ul><div class="two"><a class="ask" href="#contact">צור קשר</a><a class="ask b2" href="#works">לעבודות שלי</a></div></div>
@@ -34,11 +34,11 @@
 <div class="rail" id="rail" tabindex="0" role="region" aria-label="שירותים"></div></section>
 
 <section id="how" aria-label="איך נראה חודש"><div class="hold">
-<div class="tel" id="tel"><div class="roll" id="roll"><div class="scr"><canvas id="film" role="img" aria-label="אותו סרטון של העסק, צילום גולמי ואחריו גרסה ערוכה"></canvas><i class="cut" id="cut1"></i><span class="tag" id="tagv">לפני העריכה</span></div>
+<div class="tel" id="tel"><div class="roll" id="roll"><div class="scr"><div class="film2" role="img" aria-label="אותו סרטון של העסק, צילום גולמי ואחריו גרסה ערוכה"><video id="raw" src="img/v/film-raw.mp4" poster="img/v/film-raw.jpg" muted loop playsinline preload="none" tabindex="-1"></video><div class="cutin" id="cutin"><video id="cut" src="img/v/film-cut.mp4" poster="img/v/film-cut.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div></div><i class="cut" id="cut1"></i><span class="tag" id="tagv">לפני העריכה</span></div>
 <div class="scr"><img src="img/g/receipt.webp" alt="פוסט לדוגמה: קבלה על תור שהלך למקום אחר" class="post" loading="lazy" width="640" height="800"></div>
 <div class="scr page"><div class="ph"><i id="av2"></i><b class="biz"></b></div><img src="img/g/page.webp" alt="עמוד אינסטגרם מלא בפוסטים" loading="lazy" width="630" height="1048"></div></div>
 <button id="play" aria-label="עצירה"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path id="playp" d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button></div>
-<ol class="steps" id="steps"><li><h2>אתם מצלמים בטלפון.</h2><p>אני שולח לכם רשימה קצרה של מה לצלם. מספיקים כמה קטעים קצרים, בלי ציוד מיוחד.</p></li><li><h2>אני עורך.</h2><p>זה אותו צילום. בחרתי את הרגעים הטובים, הוספתי כתוביות וסידרתי את הצבע.</p></li><li><h2>אני מכין גם את הפוסטים.</h2><p>כל פוסט אומר דבר אחד, במילים שהלקוחות שלכם משתמשים בהן.</p></li><li><h2>והעמוד שלכם חי.</h2><p>אני מתכנן את החודש ומעלה. שום דבר לא יוצא לפני שאישרתם.</p></li></ol>
+<ol class="steps" id="steps"><li><h2>אתם מצלמים, אני עורך.</h2><p>שולחים לי כמה קטעים מהטלפון. אני בוחר את הרגעים הטובים, מוסיף כתוביות ומסדר את הצבע.</p></li><li><h2>אני מכין גם את הפוסטים.</h2><p>כל פוסט אומר דבר אחד, במילים שהלקוחות שלכם משתמשים בהן.</p></li><li><h2>והעמוד שלכם חי.</h2><p>אני מתכנן את החודש ומעלה. שום דבר לא יוצא לפני שאישרתם.</p></li></ol>
 <p class="fine">הדגמה: החנות נבנתה בתלת מימד, והפוסטים הם שלי.</p></div></section>
 
 <section id="works"><div class="w"><div class="prof"><i class="ring"><img src="img/lirongraphics-logo-black.png" alt="" width="351" height="353"></i><div><h2>העבודות שלי</h2><p>אתרים שבניתי וסרטונים שערכתי.</p><a class="more" href="https://www.instagram.com/lirongraphics/" target="_blank" rel="noopener">לעמוד באינסטגרם</a></div></div>
@@ -47,7 +47,7 @@
 <section id="about"><div class="w split"><div class="words"><h2>נעים, לירון.</h2><p>התחלתי בעטיפות לשירים. משם עברתי לפליירים ולעריכת וידאו לעסקים, והיום אני גם מנהל תוכן, בונה אתרים ומקים סוכנים שעונים ללקוחות.</p></div>
 <div class="faq"><details open><summary>חייבים לקחת הכול?</summary><p>לא. בוחרים דבר אחד ומתחילים ממנו.</p></details><details><summary>אני לא אוהב להצטלם. מה עושים?</summary><p>מצלמים את הידיים, את המוצר או את המקום. אפשר לעשות סרטון טוב בלי להראות פנים.</p></details><details><summary>רואים את זה לפני שזה עולה?</summary><p>כן. אני שולח לכם, אתם מאשרים, ורק אז אני מעלה.</p></details><details><summary>כבר יש לי אתר. צריך חדש?</summary><p>לא תמיד. אם האתר הקיים עושה את העבודה, אגיד לכם להישאר איתו.</p></details><details><summary>מה קורה כשהסוכן לא יודע לענות?</summary><p>הוא אומר ללקוח שהשאלה עוברת אליכם, ואתם מקבלים עדכון.</p></details></div></div></section>
 
-<section id="contact" class="end"><div class="pic"><canvas id="dawn" role="img" aria-label="החנות בבוקר, פתוחה"></canvas></div><div class="card last"><h2>רוצים לדעת איך הלקוח רואה <span class="biz3">אתכם</span>?</h2>
+<section id="contact" class="end"><div class="pic" id="dawn" role="img" aria-label="החנות בבוקר, נפתחת"></div><div class="card last"><h2>רוצים לדעת איך הלקוח רואה <span class="biz3">אתכם</span>?</h2>
 <p>שלחו לי את העמוד של העסק. אעבור עליו כמו לקוח, ואכתוב לכם מה הייתי משנה קודם.</p>
 <a class="ask big" data-ask href="https://ig.me/m/lirongraphics" target="_blank" rel="noopener">שלחו לי את העמוד</a>
 <p class="fine">הכפתור פותח שיחה באינסטגרם ומעתיק הודעה מוכנה. רק מדביקים ושולחים.</p></div></section>
@@ -66,5 +66,5 @@
 <h3>מה יש באתר</h3><ul><li>אפשר להגיע לכל כפתור וקישור במקלדת, ורואים איפה נמצאים.</li><li>לתמונות יש תיאור לקוראי מסך, והכותרות מסודרות לפי היררכיה.</li><li>בתפריט הנגישות אפשר להגדיל טקסט, להגביר ניגודיות, להדגיש קישורים ולעצור תנועה. מי שהסתיר את הכפתור ימצא את התפריט גם בתחתית העמוד.</li><li>מי שביקש במכשיר שלו פחות תנועה יקבל אתר רגוע בלי ללחוץ על כלום.</li></ul>
 <h3>מה עדיין לא נגיש לגמרי</h3><ul><li>הסרטונים בעבודות מוצגים בלי קול, ואין להם תיאור מילולי מלא.</li><li>אתרים אחרים שיש אליהם קישור מכאן לא נבדקו.</li></ul>
 <h3>נתקלתם בבעיה?</h3><p>כתבו לי מה לא עבד ובאיזה מכשיר, ואטפל בזה. <a href="https://ig.me/m/lirongraphics" target="_blank" rel="noopener">הודעה ללירון באינסטגרם</a></p>
-<p class="fine">עודכן ב-28 בדצמבר 2026.</p><button type="button" class="ask" id="stmtx">סגירה</button></div></dialog>
-<script type="module" src="app.js"></script></body></html>
+<p class="fine">עודכן ב-29 בדצמבר 2026.</p><button type="button" class="ask" id="stmtx">סגירה</button></div></dialog>
+<script type="module" src="app.js?v=8"></script></body></html>
