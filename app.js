@@ -1,5 +1,5 @@
 import { TYPES, calendar, fresh, answer } from './agent.js';
-import { shop } from './shop.js?v=8';
+import { shop } from './shop.js?v=9';
 const $ = i => document.getElementById(i), all = s => document.querySelectorAll(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const pic = (src, alt, w, h) => { const i = el('img'); i.src = src; i.alt = alt; i.loading = 'lazy'; i.width = w; i.height = h; return i; };
@@ -83,7 +83,7 @@ menu.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => { const k = b
 $('accr').onclick = () => { const moved = page.classList.contains('still'); page.classList.remove(...KEYS); keep(); if (moved) location.reload(); };
 const bub = off => { $('bub').hidden = off; try { off ? localStorage.setItem('acc-off', 1) : localStorage.removeItem('acc-off'); } catch { } }; try { $('bub').hidden = !!localStorage.getItem('acc-off'); } catch { }
 $('acch').onclick = () => { openMenu(false); bub(true); }; $('accb').onclick = e => { bub(false); openMenu(true); };
-$('acc').onclick = () => openMenu(menu.hidden); menu.addEventListener('keydown', e => { if (e.key === 'Escape') { openMenu(false); $('acc').focus(); } }); document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !$('acc').contains(e.target) && e.target !== $('accb')) openMenu(false); });
+$('acc').onclick = () => openMenu(menu.hidden); menu.addEventListener('keydown', e => { if (e.key === 'Escape') { openMenu(false); $('acc').focus(); } }); document.addEventListener('pointerdown', e => { if (!menu.hidden && !menu.contains(e.target) && !$('bub').contains(e.target) && e.target !== $('accb')) openMenu(false); });
 all('[data-stmt]').forEach(b => { b.onclick = () => { openMenu(false); $('stmt').showModal(); }; }); $('stmtx').onclick = () => $('stmt').close(); marks();
 
 /* ---------- scrolling ---------- */
@@ -102,8 +102,9 @@ const measure = force => {
 };
 const place = () => {
   const y = scrollY, at = e => { const r = e.getBoundingClientRect(); return { t: r.top + y, h: r.height }; };
-  M = { top: at($('top')), how: at($('how')), wall: at($('wall')), end: at($('dawn')), stage: stage.offsetHeight, hold: document.querySelector('.hold').offsetHeight, card: card.offsetHeight, said: $('b1').offsetHeight };
+  M = { top: at($('top')), how: at($('how')), wall: at($('wall')), end: at($('dawn')), stage: stage.offsetHeight, hold: document.querySelector('.hold').offsetHeight, card: card.offsetHeight, said: $('b1').offsetHeight, first: $('b0').offsetHeight };
   $('tel').style.setProperty('--say', Math.max(...steps.map(s => s.getBoundingClientRect().height)) + 'px'); street.layout(); dawn.layout(); stage.style.setProperty('--card', M.card + 'px');
+  const g = street.board(), n = $('name'); if (g) Object.assign(n.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' });
   const f = street.front(), c = $('chat'); if (f) { c.style.left = f.x + f.w / 2 + 'px'; c.style.top = f.y + Math.max(10, Math.min(f.h * .16, 60)) + 'px'; }
   draw();
 };
@@ -112,13 +113,13 @@ const run = () => { const on = M.film && playing; for (const [v, use] of [[raw, 
 const setPlay = p => { playing = p; $('playp').setAttribute('d', p ? 'M5 3h4v14H5zM11 3h4v14h-4z' : 'M5 2l13 8-13 8z'); $('play').setAttribute('aria-label', p ? 'עצירה' : 'הפעלה'); run(); };
 
 const hero = y => {
-  const p = typing() ? 0 : clamp((y - M.top.t) / Math.max(1, M.top.h - M.stage)), say = $('b0');
+  const p = clamp((y - M.top.t) / Math.max(1, M.top.h - M.stage)), say = $('b0');
   street.paint({ dusk: smooth(.03, .42, p), night: smooth(.42, .64, p), shut: smooth(.1, .48, p), near: calm ? 0 : smooth(0, 1, p), sign: smooth(.08, .36, p) });
-  show(say, 1 - smooth(.12, .24, p)); show($('down'), 1 - smooth(.03, .1, p));
+  show(say, 1 - smooth(.12, .24, p));
   show($('b1'), smooth(.21, .3, p));
   show($('ask1'), smooth(.42, .48, p), 10 * (1 - smooth(.42, .48, p))); show($('ask2'), smooth(.6, .66, p), 10 * (1 - smooth(.6, .66, p)));
   /* the white card shrinks to what it says, so that it is never an empty box */
-  const a = smooth(.12, .28, p), tall = M.card + (M.said - M.card) * a; M.tall = tall; card.style.clipPath = a ? `inset(${Math.max(0, M.card - tall)}px 0 0 0 round 16px)` : '';
+  const a = smooth(.12, .28, p), tall = M.first + (M.said - M.first) * a; M.tall = tall; card.style.clipPath = `inset(${Math.max(0, M.card - tall)}px 0 0 0 round 16px)`; $('head').classList.toggle('bare', y < M.top.t + M.top.h - 80);
 };
 /* one phone, three steps: the scroll edits the video, then moves the screen on like a thumb would */
 const how = y => {
@@ -136,14 +137,15 @@ const draw = () => {
   if (on(M.top, 200)) hero(y); if (on(M.wall, 100)) wall(y); if (on(M.how, 200)) how(y); if (on(M.end, 200)) dawn.paint({ shut: 1 - smooth(.25, .85, clamp((y + high - M.end.t) / high)) }); lift(y);
 };
 const ask = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
-paintName = () => { const n = name.trim(); street.letters(n || LEAD, n ? '' : '(כתבו כאן את שם העסק)'); dawn.letters(n || LEAD); };
+/* the name is typed on the sign itself: the field is see-through and the sign shows its letters and its cursor */
+let blink = true, beat = 0;
+paintName = () => { const n = name.trim(); typing() ? street.letters(n, '', blink) : street.letters(n || LEAD, n ? '' : '(כתבו כאן את שם העסק)'); dawn.letters(n || LEAD); };
 
 measure(true); place(); setName(name); setPlay(playing);
 document.fonts?.load?.('800 40px Heebo', 'א').then(paintName, () => { });
 street.ready().then(() => $('street').classList.add('in'));
 addEventListener('scroll', ask, { passive: true }); addEventListener('resize', () => { measure(); place(); });
 new ResizeObserver(() => { clearTimeout(place.t); place.t = setTimeout(place, 60); }).observe(document.querySelector('main')); new ResizeObserver(() => place()).observe(card);
-$('name').addEventListener('focus', ask); $('name').addEventListener('blur', () => setTimeout(() => { measure(); place(); }, 250));
-/* touching the sign is another way to the field */
-street.sign.addEventListener('click', () => { if (scrollY > M.top.t + 80) scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); $('name').focus({ preventScroll: true }); });
+$('name').addEventListener('focus', () => { blink = true; paintName(); clearInterval(beat); if (!calm) beat = setInterval(() => { blink = !blink; paintName(); }, 550); });
+$('name').addEventListener('blur', () => { clearInterval(beat); paintName(); }); $('name').addEventListener('blur', () => setTimeout(() => { measure(); place(); }, 250));
 new IntersectionObserver(([e]) => { M.film = e.isIntersecting; if (e.isIntersecting) for (const v of [raw, cutv]) if (v.preload !== 'auto') { v.preload = 'auto'; } run(); }, { rootMargin: '200px' }).observe($('tel')); $('play').onclick = () => setPlay(!playing);

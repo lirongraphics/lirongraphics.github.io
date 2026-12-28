@@ -16,12 +16,12 @@ export const shop = (box, kind) => {
   const sign = el('div', 'board'), day = el('canvas', 'lay'), night = kind === 'dawn' ? null : el('canvas', 'lay'); sign.append(day); if (night) sign.append(night); world.append(sign); box.prepend(world);
 
   /* letters: painted metal by day, lit from inside in the evening */
-  const letters = (words, small) => {
+  const letters = (words, small, caret) => {
     const W = 1536, H = 384, fit = (g, t, px, max) => { g.font = `800 ${px}px Heebo`; const w = g.measureText(t).width; if (w > max) px *= max / w; g.font = `800 ${px}px Heebo`; return px; };
     for (const c of [day, night]) {
       if (!c) continue; c.width = W; c.height = H; const g = c.getContext('2d'), lit = c === night, lines = small ? [[words, .28, .42], [small, .115, .655]] : [[words, .31, .51]];
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-      const put = (dx, dy) => { for (const [t, k, y] of lines) { fit(g, t, H * k, W * .75); g.direction = /[֐-׿]/.test(t) ? 'rtl' : 'ltr'; g.fillText(t, W / 2 + dx, H * y + dy); } };
+      const put = (dx, dy) => { for (const [t, k, y] of lines) { fit(g, t, H * k, W * .75); g.direction = /[֐-׿]/.test(t) ? 'rtl' : 'ltr'; g.fillText(t, W / 2 + dx, H * y + dy); } if (caret) { g.font = `800 ${H * .31}px Heebo`; const w = Math.min(W * .75, g.measureText(words).width); g.fillRect(W / 2 + (words && !/[֐-׿]/.test(words) ? w / 2 + 12 : words ? -w / 2 - 22 : -5) + dx, H * .35 + dy, 9, H * .31); } };
       if (lit) {
         g.fillStyle = '#ffb45c'; g.shadowColor = '#ff9a3ce0'; for (const b of [46, 24, 10]) { g.shadowBlur = b; put(0, 0); }
         g.shadowBlur = 0; g.shadowColor = 'transparent'; g.fillStyle = '#5c3a1e'; put(-1.5, 2); g.fillStyle = '#f6efe4'; put(0, 0);
@@ -49,6 +49,7 @@ export const shop = (box, kind) => {
   };
   /* where the shop front is on the screen, for the messages laid over it */
   const front = () => { if (!size) return null; const { x, y, W, H, V, w } = size, [a, b, c, d] = V.open; return { x: Math.max(0, x + a / V.w * W), y: y + b / V.h * H, w: Math.min(w, c / V.w * W), h: d / V.h * H }; };
+  const board = () => { if (!size) return null; const { x, y, W, H, V, w } = size, [a, b, c, d] = V.sign, l = Math.max(8, x + a / V.w * W); return { x: l, y: y + b / V.h * H, w: Math.min(w - 8, x + (a + c) / V.w * W) - l, h: d / V.h * H }; };
   const ready = () => Promise.all([full[0], S.o[0]].map(i => i.decode().catch(() => { })));
-  return { layout, paint, letters, front, ready, sign };
+  return { layout, paint, letters, front, board, ready };
 };
