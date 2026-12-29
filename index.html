@@ -1,66 +1,52 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
-<title>LironGraphics, תוכן, סרטונים ואתרים לעסקים</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="סרטונים, פוסטים ואתרים לעסקים. ככה הלקוח רואה אתכם, עוד לפני שהגיע.">
+<title>LironGraphics, סרטונים, אתרים ותוכן לעסקים</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="סרטונים, אתרים, פוסטים וסוכן שעונה ללקוחות, לעסקים.">
 <link rel="canonical" href="https://lirongraphics.github.io/">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://lirongraphics.github.io/">
-<meta property="og:title" content="LironGraphics, תוכן, סרטונים ואתרים לעסקים"><meta property="og:description" content="סרטונים, פוסטים ואתרים לעסקים. ככה הלקוח רואה אתכם, עוד לפני שהגיע.">
-<meta property="og:image" content="https://lirongraphics.github.io/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="LironGraphics, סרטונים, אתרים ותוכן לעסקים"><meta property="og:description" content="סרטונים, אתרים, פוסטים וסוכן שעונה ללקוחות, לעסקים.">
+<meta property="og:image" content="https://lirongraphics.github.io/img/og-home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f1f7f4">
 <link rel="icon" href="img/lirongraphics-logo-black.png">
-<link rel="preload" href="fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15"></head><body>
-<a class="skip" href="#wall">דילוג לתוכן</a>
+<link rel="preload" href="fonts/heebo-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=1"></head><body>
+<a class="skip" href="#edit">דילוג לתוכן</a>
 <header id="head"><a class="logo" href="#top" aria-label="LironGraphics, לראש העמוד"><img src="img/lirongraphics-logo-black.png" alt="LironGraphics" width="351" height="353"></a>
-<nav aria-label="תפריט"><a href="#services">שירותים</a><a href="#how">איך זה עובד</a><a href="#works">עבודות</a><a href="#about">מי אני</a></nav>
+<nav aria-label="תפריט"><a href="#edit">עריכה</a><a href="#services">שירותים</a><a href="#sites">עבודות</a><a href="#agent">סוכן שעונה</a><a href="#about">מי אני</a></nav>
 <a class="ask" href="#contact">צור קשר</a></header>
-
 <main>
-<section id="top" class="day" aria-label="פתיחה"><div class="stage">
-<div class="pic" id="street" role="img" aria-label="חנות ברחוב ישראלי. ביום היא פתוחה, בערב היא נסגרת, ועל השלט שם העסק"></div>
-<div class="chat" id="chat"><p class="msg" id="ask1"><small>הודעה מלקוח, 21:47</small>היי, אתם פתוחים מחר?</p><p class="msg re" id="ask2"><small>הסוכן עונה בשם העסק</small>כן, מ-9:00. לשמור לך מקום?</p></div>
-<h1 class="sr">שיראו אתכם</h1>
-<input class="onsign" id="name" maxlength="22" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="שם העסק שלכם, יופיע על השלט">
-<div class="card"><div class="hero" id="b0"><h2>סרטונים, פוסטים ואתרים לעסק שלכם.</h2><a class="down" href="#wall"><i aria-hidden="true"></i>גללו ותראו מה קורה בערב</a></div>
-<div class="beat" id="b1"><h2>סגרתם, ולקוח כותב לכם.</h2><p>הסוכן שאני מקים לכם עונה לו מיד.</p></div></div>
-</div></section>
+<section id="top"><h1><span class="ln"><span>אתם כבר טובים.</span></span> <span class="ln"><span>עכשיו שיראו אתכם.</span></span></h1>
+<p class="sub">אני עורך סרטונים, בונה אתרים, מעצב פוסטים ומקים סוכן שעונה ללקוחות.</p>
+<div class="arc" id="arc"><canvas id="row" tabindex="0" role="application" aria-label="שורת סרטונים ואתרים. חצים ימינה ושמאלה מזיזים, Enter פותח את האמצעי."></canvas>
+</div>
+<div class="go"><span class="ringed"><a class="ask big" href="#contact">צור קשר</a></span><button class="halt" id="halt" type="button"></button></div></section>
 
-<section id="wall"><div class="w"><div class="say"><h2>מה אני עושה בשביל העסק שלכם</h2><ul class="give"><li><b>סרטונים</b><span>אתם מצלמים בטלפון. אני עורך ומעלה.</span></li><li><b>פוסטים</b><span>אני כותב, מעצב ומעלה לעמוד שלכם.</span></li><li><b>אתרים</b><span>עמוד אחד, אתר שלם או חנות שמוכרת אונליין.</span></li><li><b>סוכן שעונה ללקוחות</b><span>עונה להודעות גם כשסגרתם.</span></li></ul><div class="two"><a class="ask" href="#contact">צור קשר</a><a class="ask b2" href="#works">לעבודות שלי</a></div></div>
-<div class="cols" aria-hidden="true"><div class="col" id="colA"></div><div class="col" id="colB"></div></div></div></section>
-
-<section id="services"><div class="w head"><div><h2>בחרו רק מה שרלוונטי</h2><p>לוחצים על כרטיס כדי לראות מה זה כולל.</p></div><div class="arrows"><button class="round" id="prev" aria-label="הקודם"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M7 4l6 6-6 6"/></svg></button><button class="round" id="next" aria-label="הבא"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M13 4l-6 6 6 6"/></svg></button></div></div>
-<div class="rail" id="rail" tabindex="0" role="region" aria-label="שירותים"></div></section>
-
-<section id="how" aria-label="עריכת וידאו"><div class="hold">
-<div class="tel" id="tel"><div class="roll"><div class="scr"><div class="film2" role="img" aria-label="אותו סרטון של העסק, צילום גולמי ואחריו גרסה ערוכה"><video id="raw" src="img/v/film-raw.mp4" poster="img/v/film-raw.jpg" muted loop playsinline preload="none" tabindex="-1"></video><div class="cutin" id="cutin"><video id="cut" src="img/v/film-cut.mp4" poster="img/v/film-cut.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div></div><i class="cut" id="cut1"></i><span class="tag" id="tagv">לפני העריכה</span></div></div>
-<button id="play" aria-label="עצירה"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path id="playp" d="M5 3h4v14H5zM11 3h4v14h-4z"/></svg></button></div>
+<section id="edit" aria-label="עריכת וידאו"><div class="hold">
 <div class="steps" id="steps"><h2>אתם מצלמים, אני עורך.</h2><p>שולחים לי כמה קטעים מהטלפון. אני בוחר את הרגעים הטובים, מוסיף כתוביות ומסדר את הצבע.</p></div>
+<div class="tel" id="tel"><div class="film2" role="img" aria-label="אותו סרטון של העסק, צילום גולמי ואחריו גרסה ערוכה"><video id="raw" src="img/v/film-raw.mp4" poster="img/v/film-raw.jpg" muted loop playsinline preload="none" tabindex="-1"></video><div class="cutin" id="cutin"><video id="cut" src="img/v/film-cut.mp4" poster="img/v/film-cut.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div></div><i class="cut" id="cut1"></i><span class="tag" id="tagv">לפני העריכה</span><button type="button" id="play" class="pp"></button></div>
 </div></section>
 
-<section id="works"><div class="w"><div class="prof"><i class="ring"><img src="img/lirongraphics-logo-black.png" alt="" width="351" height="353"></i><div><h2>העבודות שלי</h2><p>אתרים שבניתי וסרטונים שערכתי.</p><a class="more" href="https://www.instagram.com/lirongraphics/" target="_blank" rel="noopener">לעמוד באינסטגרם</a></div></div>
-<div id="feed"></div></div></section>
+<section id="services"><div class="w"><h2>בוחרים רק מה שרלוונטי</h2><ul class="open"><li><img src="img/s-video.webp" alt="פתיחה של סרטון: 21:47, שתי מרפאות, אותה הודעה" width="720" height="800" loading="lazy"><h3>סרטונים</h3><p>אתם מצלמים בטלפון. אני עורך ומוסיף כתוביות ומוזיקה.</p></li><li><img src="img/s-site.webp" alt="אתר לדוגמה על מחשב נייד" width="720" height="800" loading="lazy"><h3>אתרים</h3><p>עמוד אחד, אתר שלם או חנות.</p></li><li><img src="img/s-agent.webp" alt="חנות סגורה בלילה והודעה שנכנסת ב-21:47" width="720" height="800" loading="lazy"><h3>סוכן שעונה ללקוחות</h3><p>עונה על שאלות וקובע תורים, גם כשסגרתם.</p></li><li><img src="img/s-plan.webp" alt="לוח שנה על הקיר, ועל הימים מודבקים הפוסטים והסרטונים של החודש" width="720" height="800" loading="lazy"><h3>ניהול תוכן</h3><p>תוכנית לחודש, תזמון והעלאה אחרי שאישרתם.</p></li><li><img src="img/s-post.webp" alt="פוסט עם ארגז עזרה ראשונה: עזרה ראשונה לוואטסאפ" width="720" height="800" loading="lazy"><h3>פוסטים</h3><p>רעיון, טקסט ועיצוב. גם קרוסלות ופליירים.</p></li><li><img src="img/s-realty.webp" alt="דגם תלת מימד של בית" width="720" height="800" loading="lazy"><h3>תלת מימד לנדל"ן</h3><p>הדמיות וסיור בדירה. <a href="https://lirongraphics.github.io/realestate/tour/">לדירה לדוגמה</a></p></li></ul></div></section>
 
-<section id="said"><div class="w"><h2>מה לקוחות כתבו לי</h2>
-<figure class="lead"><div><blockquote>הסרטון הקודם שערכת<br><b>300 עוקבים</b><br><b>60,000 צפיות</b><br>זה היה מעולההה</blockquote><figcaption>הודיה, מנהלת סושיאל</figcaption></div>
-<div class="crowd"><i role="img" aria-label="200 נקודות, אחת מהן כהה"></i><p>הנקודה הכהה היא 300 העוקבים. כל הנקודות יחד הן 60,000 הצפיות.</p></div></figure>
-<div class="said"><figure><blockquote>המוכשר הזה הרים קליפ מילים מדהים ✨ ממליצה בחום !</blockquote><figcaption>זמרת, על קליפ מילים לשיר שלה</figcaption></figure>
-<figure><blockquote>רמה גבוהה מאוד אחי</blockquote><figcaption>לקוח, על פלייר לפסטיבל</figcaption></figure>
-<p class="views"><b>978,000 צפיות</b><span>לסרטון אחד שערכתי</span></p></div></div></section>
+<section id="sites"><div class="w rowhead"><h2>אתרים שבניתי</h2></div><div id="feed"></div><div class="w rowhead two"><h2 class="sm">סרטונים שערכתי</h2></div><div id="feed2"></div></section>
 
-<section id="about"><div class="w split"><div class="words"><h2>נעים, לירון.</h2><p>התחלתי בעטיפות לשירים. משם עברתי לפליירים ולעריכת וידאו לעסקים, והיום אני גם מנהל תוכן, בונה אתרים ומקים סוכנים שעונים ללקוחות.</p></div>
+<section id="agent"><div class="w duo"><div class="words"><h2>עונה גם<br>כשסגרתם.</h2><p>סוכן שעונה ללקוחות, קובע תורים ומעביר אליכם מה שצריך בן אדם.</p><a class="more" data-ask="סוכן שעונה ללקוחות" href="https://ig.me/m/lirongraphics" target="_blank" rel="noopener" aria-label="לדבר על זה: סוכן שעונה ללקוחות">לדבר על זה</a></div>
+<div class="lines" id="lines" role="group" aria-label="שיחה עם הסוכן"><p class="q"><small>לקוח, 21:47</small>היי, יש תור למחר?</p><p class="r"><small>הסוכן, 21:47</small>כן, ב-10:30 או ב-17:00. מה נוח?</p><p class="q"><small>לקוח, 21:48</small>10:30</p><p class="r"><small>הסוכן, 21:48</small>נקבע. נתראה מחר.</p><small class="eg">שיחה לדוגמה</small></div></div></section>
+
+<section id="said"><div class="w"><h2>מה לקוחות כתבו לי</h2><div class="quotes">
+<figure><blockquote>הוא לא נורמאלי זה סרטון אגדה</blockquote><figcaption>הודיה, מנהלת סושיאל</figcaption></figure>
+<figure><blockquote>המוכשר הזה הרים קליפ מילים מדהים ✨ ממליצה בחום !</blockquote><figcaption>זמרת, על קליפ מילים לשיר שלה</figcaption></figure>
+<figure><blockquote>רמה גבוהה מאוד אחי</blockquote><figcaption>לקוח, על פלייר לפסטיבל</figcaption></figure></div>
+<div class="since"><p>אני בתחום מאז 2023. חלק מהאנשים שערכתי להם כבר גדולים מאוד היום.</p><ul><li><b data-n="978000">978,000</b><span>צפיות לסרטון של לקוח</span></li><li><b data-n="60000">60,000</b><span>צפיות לסרטון בעמוד עם 300 עוקבים</span></li></ul></div></div></section>
+
+<section id="about"><div class="w duo"><div class="words"><h2>נעים, לירון.</h2><p>התחלתי בעטיפות לשירים. משם עברתי לפליירים ולעריכת וידאו לעסקים, והיום אני גם מנהל תוכן, בונה אתרים ומקים סוכנים שעונים ללקוחות.</p></div>
 <div class="faq"><details open><summary>חייבים לקחת הכול?</summary><p>לא. בוחרים דבר אחד ומתחילים ממנו.</p></details><details><summary>אני לא אוהב להצטלם. מה עושים?</summary><p>מצלמים את הידיים, את המוצר או את המקום. אפשר לעשות סרטון טוב בלי להראות פנים.</p></details><details><summary>רואים את זה לפני שזה עולה?</summary><p>כן. אני שולח לכם, אתם מאשרים, ורק אז אני מעלה.</p></details><details><summary>כבר יש לי אתר. צריך חדש?</summary><p>לא תמיד. אם האתר הקיים עושה את העבודה, אגיד לכם להישאר איתו.</p></details><details><summary>מה קורה כשהסוכן לא יודע לענות?</summary><p>הוא אומר ללקוח שהשאלה עוברת אליכם, ואתם מקבלים עדכון.</p></details></div></div></section>
 
-<section id="contact" class="end"><div class="pic" id="dawn" role="img" aria-label="החנות בבוקר, נפתחת"></div><div class="card last"><h2>רוצים לדעת איך הלקוח רואה <span class="biz3">אתכם</span>?</h2>
-<p>שלחו לי את העמוד של העסק. אעבור עליו כמו לקוח, ואכתוב לכם מה הייתי משנה קודם.</p>
-<a class="ask big" data-ask href="https://ig.me/m/lirongraphics" target="_blank" rel="noopener">שלחו לי את העמוד</a>
-<p class="fine">הכפתור פותח שיחה באינסטגרם ומעתיק הודעה מוכנה. רק מדביקים ושולחים.</p></div></section>
+<section id="contact"><div class="mint"><h2>רוצים לדעת איך<br>הלקוח רואה אתכם?</h2><p>שלחו לי את העמוד של העסק. אעבור עליו כמו לקוח, ואכתוב לכם מה הייתי משנה קודם.</p><span class="ringed"><a class="ask big" data-ask href="https://ig.me/m/lirongraphics" target="_blank" rel="noopener">שלחו לי את העמוד</a></span><p class="fine">הכפתור פותח שיחה באינסטגרם ומעתיק הודעה מוכנה. רק מדביקים ושולחים.</p></div></section>
 </main>
-<footer><div class="w"><div class="cols4"><div class="sig"><img src="img/lirongraphics-logo-black.png" alt="LironGraphics" width="351" height="353" loading="lazy"><p>סרטונים, פוסטים ואתרים לעסקים.</p></div>
-<nav aria-label="באתר"><b>באתר</b><a href="#services">שירותים</a><a href="#how">איך זה עובד</a><a href="#works">עבודות</a><a href="#about">מי אני</a></nav>
-<div id="fserv"><b>שירותים</b></div>
-<div><b>צור קשר</b><a data-ask href="https://ig.me/m/lirongraphics" target="_blank" rel="noopener">הודעה באינסטגרם</a><a href="https://www.instagram.com/lirongraphics/" target="_blank" rel="noopener">העמוד של LironGraphics</a></div></div>
-<div class="base"><span>© 2026 LironGraphics</span><button type="button" id="accb">תפריט נגישות</button><button type="button" data-stmt>הצהרת נגישות</button><a href="#top">חזרה למעלה</a></div></div></footer>
+<footer><div class="w"><img src="img/lirongraphics-logo-black.png" alt="LironGraphics" width="351" height="353" loading="lazy"><span>© 2026 LironGraphics</span><a href="https://www.instagram.com/lirongraphics/" target="_blank" rel="noopener">אינסטגרם</a><button type="button" id="accb">תפריט נגישות</button><button type="button" data-stmt>הצהרת נגישות</button><a href="#top">חזרה למעלה</a></div></footer>
+<dialog id="film" aria-label="סרטון"><div><video id="fv" playsinline loop muted></video><p id="ft"></p><button type="button" class="x" id="fx" aria-label="סגירה"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="bub" id="bub"><button class="acc" id="acc" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="accm"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.9" fill="currentColor" stroke="none"/><path d="M4.5 8.5l5 1.2v4.6L7.5 21M19.500 8.5l-5 1.2v4.6l2 6.700M9.5 9.700h5M9.5 14.300h5"/></svg></button><button class="hide" id="acch" type="button" aria-label="הסתרת כפתור הנגישות"><svg viewBox="0 0 10 10" width="8" height="8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1 1l8 8M9 1L1 9"/></svg></button></div>
 <div class="accm" id="accm" role="group" aria-label="נגישות" hidden><b>נגישות</b>
@@ -71,4 +57,4 @@
 <h3>מה עדיין לא נגיש לגמרי</h3><ul><li>הסרטונים בעבודות מוצגים בלי קול, ואין להם תיאור מילולי מלא.</li><li>אתרים אחרים שיש אליהם קישור מכאן לא נבדקו.</li></ul>
 <h3>נתקלתם בבעיה?</h3><p>כתבו לי מה לא עבד ובאיזה מכשיר, ואטפל בזה. <a href="https://ig.me/m/lirongraphics" target="_blank" rel="noopener">הודעה ללירון באינסטגרם</a></p>
 <p class="fine">עודכן ב-29 בדצמבר 2026.</p><button type="button" class="ask" id="stmtx">סגירה</button></div></dialog>
-<script type="module" src="app.js?v=15"></script></body></html>
+<script type="module" src="home.js?v=1"></script></body></html>
