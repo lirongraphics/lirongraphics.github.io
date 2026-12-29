@@ -82,3 +82,7 @@ main>#edit{padding-top:0}.hold{position:relative;display:grid;grid-template-colu
 @media(max-width:820px){main>section+section{padding-top:92px}main>#edit{padding-top:26px}.hold{grid-template-columns:1fr;gap:22px;min-height:0;padding:0 20px;justify-items:center}.steps{justify-self:stretch}.steps p{margin-top:8px;font-size:17px}.tel{height:min(calc(var(--low)*.74),720px);border-width:7px;border-radius:34px}.quotes{grid-template-columns:1fr}.open{gap:30px 14px;grid-template-columns:1fr 1fr}.open img{border-radius:14px}.open h3{margin-top:12px}.open p{font-size:16px}}
 @media(max-width:560px){.site{width:80vw}.film{width:52vw}.since ul{grid-template-columns:1fr}}
 @media(max-height:480px){.hold{grid-template-columns:1fr auto}.tel{height:calc(var(--low)*.94)}}
+
+/* the text is not selectable; fields, phone numbers and mail addresses (.ok) are. See site.js */
+body{-webkit-user-select:none;user-select:none}input,textarea,.ok,.ok *{-webkit-user-select:text;user-select:text}img{-webkit-touch-callout:none}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px}

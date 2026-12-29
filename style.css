@@ -139,3 +139,6 @@ html:has(#name:focus) .bub{visibility:hidden}
 .crowd i{position:relative;display:block;aspect-ratio:2;background:radial-gradient(circle,#a5c6ca 0 31%,#0000 34%) 0 0/5% 10%}.crowd i:after{content:"";position:absolute;right:0;top:0;width:5%;height:10%;background:radial-gradient(circle,var(--deep) 0 43%,#0000 46%)}.crowd p{margin-top:14px;font-size:16px;line-height:1.45;color:var(--dim)}
 .said{display:grid;gap:30px clamp(32px,4vw,64px);margin-top:clamp(44px,5vw,76px)}.said>*{padding-top:20px;border-top:2px solid var(--ink)}.said blockquote{font-size:clamp(23px,2vw,28px)}.views b{display:block;font-size:clamp(34px,3.2vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--deep)}.views span{display:block;margin-top:14px;font-size:17px;color:var(--dim)}
 @media(min-width:800px){.lead{grid-template-columns:auto minmax(0,1fr)}.said{grid-template-columns:1.3fr 1fr 1fr}}
+
+/* the text is not selectable; fields, phone numbers and mail addresses (.ok) are. See site.js */
+body{-webkit-user-select:none;user-select:none}input,textarea,.ok,.ok *{-webkit-user-select:text;user-select:text}img{-webkit-touch-callout:none}
