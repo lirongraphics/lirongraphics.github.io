@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>סיור בדירה לדוגמה</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="description" content="עוברים מחדר לחדר ומסתכלים מסביב. דירה לדוגמה, הדמיה ממוחשבת.">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://lirongraphics.github.io/realestate/tour/"><meta property="og:title" content="סיור בדירה לדוגמה"><meta property="og:description" content="עוברים מחדר לחדר ומסתכלים מסביב. דירה לדוגמה, הדמיה ממוחשבת.">
+<meta property="og:image" content="https://lirongraphics.github.io/img/og-tour.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="tour.css"></head><body>
+<canvas id="view" tabindex="0" aria-label="תמונת 360 מעלות של הדירה. חצים במקלדת מסובבים את המבט."></canvas>
+<div id="spots"></div>
+<header><img src="img/logo.png" alt="LironGraphics" width="40" height="40"><p><b id="room" aria-live="polite"></b><span>דירה לדוגמה, הדמיה ממוחשבת</span></p></header>
+<p id="hint">גררו כדי להסתכל מסביב, ולחצו על עיגול כדי ללכת לשם</p>
+<section id="plan" aria-label="מפת הדירה"><div class="map"><img src="img/map.webp" alt="תוכנית הדירה מלמעלה"><i id="cone"></i><div id="dots"></div></div></section>
+<footer><nav id="rooms" aria-label="חדרים"></nav><div class="end"><button id="mapb" aria-expanded="false" aria-controls="plan">מפת הדירה</button><button id="ask">תיאום ביקור</button></div></footer>
+<div id="note" role="status" hidden></div><p id="load" hidden>טוען את הסיור</p>
+<script src="tour.js"></script></body></html>
