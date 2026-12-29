@@ -33,7 +33,7 @@ main>section+section{padding-top:clamp(104px,13vw,190px)}main>#sites{padding-top
 
 /* a phone, drawn once and used for the sites and for the chat */
 .ph{width:min(100%,330px);padding:9px;border-radius:52px;background:#0c0e0f;box-shadow:0 0 0 2px #8d9496,0 0 0 4px #c9cfd1,0 34px 60px -22px #0c2a3059}.gl{position:relative;height:100%;overflow:hidden;border-radius:43px;background:#fff;isolation:isolate}
-.ph[data-long]{aspect-ratio:330/690}.ph[data-long] img{width:100%;height:auto;transform:translateY(calc(var(--s,0)*-58%));will-change:transform}
+.ph{min-height:0}.ph[data-long]{aspect-ratio:330/690}.ph[data-long] img{position:absolute;top:0;left:0;width:100%;height:auto;transform:translateY(calc(var(--s,0)*-56%));will-change:transform}
 .pair{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,72px)}.pair article{display:flex;align-items:flex-end;gap:clamp(20px,2.4vw,36px)}.pair .ph{flex:none;width:clamp(230px,24vw,320px)}.pair article+article{margin-top:clamp(0px,9vw,130px)}.cap{padding-bottom:20px}.cap p{color:var(--dim);margin-top:6px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);margin-top:clamp(56px,7vw,100px)}.three img{width:100%;height:auto;border-radius:16px}.three p{margin-top:10px;font-weight:500}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,7vw,110px);align-items:center}.words p{margin:22px 0 14px;max-width:27em;font-size:clamp(18px,1.5vw,21px);color:var(--dim)}.duo>img{width:100%;height:auto;border-radius:var(--r)}.duo .ph{justify-self:center}

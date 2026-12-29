@@ -127,3 +127,5 @@ dialog { width: min(640px, calc(100% - var(--space-xl))); max-height: 86svh; pad
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 .still { scroll-behavior: auto; } .still * { transition: none !important; }
+
+.ig{display:inline-flex;align-items:center;min-height:44px}

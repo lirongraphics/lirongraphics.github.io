@@ -16,7 +16,7 @@ const flat = () => { page.classList.remove('is-3d'); page.classList.add('no-3d')
 import('./scene.js?v=1').then(m => m.start({ canvas: $('phone'), labels, progress: opened, calm, lost: flat })).then(s => { scene = s; page.classList.add('is-3d'); }).catch(flat);
 
 /* the two sites scroll inside their phones while the page scrolls */
-const longs = [...all('[data-long]')], turn = () => { $('head').classList.toggle('on', top0.getBoundingClientRect().bottom < 80); $('hint').classList.toggle('off', scrollY > 24); scene?.wake(); if (calm) return; for (const e of longs) { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) e.style.setProperty('--s', clamp((innerHeight * .3 - r.top) / (r.height * .95)).toFixed(4)); } };
+const longs = [...all('[data-long]')], turn = () => { $('head').classList.toggle('on', top0.getBoundingClientRect().bottom < innerHeight - 6 && scrollY > 6); $('hint').classList.toggle('off', scrollY > 24); scene?.wake(); if (calm) return; for (const e of longs) { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) e.style.setProperty('--s', clamp((innerHeight * .3 - r.top) / (r.height * .95)).toFixed(4)); } };
 let due = 0; addEventListener('scroll', () => { due ||= requestAnimationFrame(() => { due = 0; turn(); }); }, { passive: true }); addEventListener('resize', () => { measure(); turn(); }); turn();
 
 /* ---------- films: those on the screen play, a press opens one big ---------- */
