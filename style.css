@@ -132,3 +132,6 @@ dialog h2:focus{outline:0}
 /* a phone on its side: the text beside the picture, not over it */
 @media(max-width:1000px) and (max-height:480px){.chat{left:200px!important;top:190px!important;width:300px}.stage .card{max-width:400px}.steps{inset-inline:20px 45%}.tel{left:22%;height:calc(var(--low) - 100px)}}
 html:has(#name:focus) .bub{visibility:hidden}
+
+#said{padding-block:clamp(56px,6vw,96px) 0}.said{display:grid;gap:30px 48px;margin-top:26px}.said figure{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.said p{padding:10px 16px;max-width:32ch;border-radius:var(--r);background:var(--tint)}.said .num{padding:16px 22px;background:var(--deep);color:#fff;font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.2}.said small{display:block;font-size:17px;font-weight:400;margin-bottom:4px}.said figcaption{margin-top:6px;font-size:16px;color:var(--dim)}.said b{color:var(--ink)}@media(min-width:800px){.said{grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:end}}
+.views{margin-top:34px;font-size:18px;color:var(--dim)}.views b{font-size:clamp(26px,3vw,36px);line-height:1.2;color:var(--ink);margin-inline-end:6px}

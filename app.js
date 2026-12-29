@@ -1,5 +1,5 @@
 import { TYPES, calendar, fresh, answer } from './agent.js';
-import { shop } from './shop.js?v=11';
+import { shop } from './shop.js?v=12';
 const $ = i => document.getElementById(i), all = s => document.querySelectorAll(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const pic = (src, alt, w, h) => { const i = el('img'); i.src = src; i.alt = alt; i.loading = 'lazy'; i.width = w; i.height = h; return i; };
