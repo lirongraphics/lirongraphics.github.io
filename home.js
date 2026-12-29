@@ -9,7 +9,7 @@ let wide = 0; const measure = () => { if (innerWidth !== wide) { wide = innerWid
 measure();
 
 /* ---------- the curved row. One film holds all ten, so a phone decodes one video ---------- */
-const CARDS = [['night', 'שתי מרפאות, אותה הודעה'], ['lemon', 'אתר לדוגמה: משקה לימון'], ['half', 'ביקשתי מהבוט שלי חצי מחיר'], ['house', 'אתר לדוגמה: בית ליד הים'], ['w1', 'שירת הים', 'https://shirathayam.shop'], ['film-cut', 'סרטון לעסק, אחרי העריכה'], ['shawarma', 'אתר לדוגמה: שווארמה'], ['bot', 'יש לכם בוט? תבדקו אותו'], ['crane', 'אתר לדוגמה: בנייה'], ['garage', 'מכונאי מעולה, ויתרתי עליו']];
+const CARDS = [['night', 'שתי מרפאות, אותה הודעה'], ['lemon', 'אתר למשקה לימון'], ['half', 'ביקשתי מהבוט שלי חצי מחיר'], ['house', 'אתר לבית ליד הים'], ['w1', 'שירת הים', true], ['film-cut', 'אחרי העריכה'], ['shawarma', 'אתר לשווארמה'], ['bot', 'יש לכם בוט? תבדקו אותו'], ['crane', 'אתר לבניין'], ['garage', 'מכונאי מעולה, ויתרתי עליו']];
 const N = CARDS.length, PITCH = 196, LOOP = N * PITCH, TW = 320, TH = 568, cv = $('row'), g = cv.getContext('2d');
 const film = Object.assign(el('video'), { muted: true, loop: true, playsInline: true, preload: 'auto', src: 'img/row.mp4' }); film.setAttribute('playsinline', ''); film.setAttribute('muted', '');
 Object.assign(film.style, { position: 'absolute', width: '2px', height: '2px', opacity: '.01', pointerEvents: 'none', left: '50%', top: '40%' }); film.tabIndex = -1; film.setAttribute('aria-hidden', 'true'); $('arc').prepend(film);
@@ -49,11 +49,11 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; play(); }).observe(
 new ResizeObserver(fit).observe($('arc')); fit(); setMove(moving);
 
 /* one film, big */
-const show = n => { const [f, t, u] = CARDS[n]; if (u) { Object.assign(el('a'), { href: u, target: '_blank', rel: 'noopener' }).click(); return; } const v = $('fv'); v.poster = `img/v/${f}.jpg`; v.src = `img/v/${f}.mp4`; v.controls = calm; v.setAttribute('aria-label', t); $('ft').textContent = t; $('film').showModal(); if (!calm) v.play().catch(() => { }); };
+const show = n => { const [f, t, u] = CARDS[n]; if (u) return; /* a picture of a site: no film to open, and no link out of the page */ const v = $('fv'); v.poster = `img/v/${f}.jpg`; v.src = `img/v/${f}.mp4`; v.controls = calm; v.setAttribute('aria-label', t); $('ft').textContent = t; $('film').showModal(); if (!calm) v.play().catch(() => { }); };
 $('fx').onclick = () => $('film').close(); $('film').addEventListener('close', () => { $('fv').pause(); }); $('film').addEventListener('click', e => { if (e.target === $('film')) $('film').close(); });
 
 /* ---------- sites: a row that moves by itself ---------- */
-const SITES = [['w1', 'שירת הים', 'חנות e-commerce לאופנה צנועה', 'https://shirathayam.shop'], ['w2', 'AfterDay', 'קהילת עבודה לחיילים משוחררים', 'https://afterdayil.com'], ['w3', 'תיק עבודות של עיצוב גרפי'], ['w4', 'אתר לביטים'], ['w5', 'תיק עבודות אישי']];
+const SITES = [['w1', 'שירת הים', 'חנות e-commerce לאופנה צנועה'], ['w2', 'AfterDay', 'קהילת עבודה לחיילים משוחררים'], ['w3', 'תיק עבודות של עיצוב גרפי'], ['w4', 'אתר לביטים'], ['w5', 'תיק עבודות אישי']];
 const PLAY = 'M5 2l13 8-13 8z', STOP = 'M5 3h4v14H5zM11 3h4v14h-4z', icon = d => `<svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 const ORDER = ['half', 'house', 'garage', 'lemon', 'night', 'shawarma', 'bot', 'crane'];
 const rows = []; let rolling = !calm;
@@ -71,7 +71,7 @@ const row = (k, t, list, make, speed, into) => {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? go() : stop(); }, { rootMargin: '80px' }).observe(g); addEventListener('resize', () => { if (g.w !== g.clientWidth) { g.w = g.clientWidth; stop(); go(); } });
   rows.push({ g, go, stop }); return head;
 };
-const first = row('site', 'אתרים שבניתי', SITES, ([f, t, d, u]) => { const a = el(u ? 'a' : 'div'); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } const i = Object.assign(el('img'), { src: `img/${f}.jpg`, alt: `מסך הבית: ${t}`, width: 1200, height: 750, loading: 'lazy' }); a.append(i, el('b', '', t)); if (d) a.append(el('p', '', d)); return a; }, 46, 'feed');
+const first = row('site', 'אתרים שבניתי', SITES, ([f, t, d]) => { const a = el('div'), i = Object.assign(el('img'), { src: `img/${f}.jpg`, alt: `מסך הבית: ${t}`, width: 1200, height: 750, loading: 'lazy' }); a.append(i, el('b', '', t)); if (d) a.append(el('p', '', d)); return a; }, 46, 'feed');
 row('film', 'סרטונים שערכתי', CARDS.map((c, i) => [i, ...c]).filter(c => !c[3] && c[1] !== 'film-cut').sort((x, y) => ORDER.indexOf(x[1]) - ORDER.indexOf(y[1])), ([n, f, t]) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'הפעלה: ' + t); b.append(Object.assign(el('img'), { src: `img/v/${f}.jpg`, alt: '', width: 540, height: 960, loading: 'lazy' })); b.insertAdjacentHTML('beforeend', icon(PLAY)); b.onclick = () => show(n); return b; }, 40, 'feed2');
 if (!calm) { const b = el('button', 'pp'); b.type = 'button'; b.id = 'roll'; const set = on => { rolling = on; b.innerHTML = icon(on ? STOP : PLAY); b.setAttribute('aria-label', on ? 'עצירת התנועה של העבודות' : 'הפעלת התנועה של העבודות'); rows.forEach(r => on ? r.go() : r.stop()); }; b.onclick = () => set(!rolling); set(true); first.append(b); }
 
