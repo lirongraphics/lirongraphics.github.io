@@ -5,7 +5,7 @@
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#cfc9bf;color:var(--ink);font:400 16px/1.35 Rubik,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 p{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--deep);outline-offset:2px}
-#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}#view:active{cursor:grabbing}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px;background:#cfc9bf url(img/start-tall.jpg) center/cover}@media(min-aspect-ratio:1/1){#view{background-image:url(img/start-wide.jpg)}}#view:active{cursor:grabbing}
 header{position:fixed;inset:var(--g) var(--g) auto auto;inset-inline-start:var(--g);display:flex;align-items:center;gap:10px;padding:7px;padding-inline-end:16px;background:var(--deep);color:#fff;border-radius:14px;pointer-events:none}
 header p{display:grid}header b{font-weight:600;font-size:18px;line-height:1.2}header span{font-size:13.5px}
 #hint{position:fixed;left:50%;top:44%;translate:-50% 0;width:max-content;max-width:min(300px,80vw);padding:12px 18px;background:#fff;border-radius:14px;text-align:center;text-wrap:balance;transition:opacity .4s;pointer-events:none}#hint.off{opacity:0}
