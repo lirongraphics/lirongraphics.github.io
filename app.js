@@ -1,5 +1,5 @@
 import { TYPES, calendar, fresh, answer } from './agent.js';
-import { shop } from './shop.js?v=9';
+import { shop } from './shop.js?v=11';
 const $ = i => document.getElementById(i), all = s => document.querySelectorAll(s);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const pic = (src, alt, w, h) => { const i = el('img'); i.src = src; i.alt = alt; i.loading = 'lazy'; i.width = w; i.height = h; return i; };
@@ -15,9 +15,9 @@ const rail = $('rail');
 const CARDS = [
   { w: 'ניהול תוכן', img: 'g/c-feed.webp', s: 'תוכנית לחודש, תזמון והעלאה.', alt: 'עמוד מלא בפוסטים', t: 'העמוד ממשיך לעבוד גם בשבוע עמוס.', l: ['תוכנית לחודש ורשימה של מה לצלם', 'סרטונים ופוסטים על העסק שלכם', 'אני מתזמן ומעלה אחרי שאישרתם'] },
   { w: 'עריכת וידאו', img: 'v/night.jpg', alt: 'פתיחה של סרטון: 21:47, שתי מרפאות, אותה הודעה', s: 'אתם מצלמים. אני מוציא מזה סרטון.', t: 'אתם מצלמים בטלפון. אני מוציא מזה סרטון.', l: ['בוחר את הרגעים הטובים וחותך', 'מוסיף כתוביות, צבע ומוזיקה', 'מתאים לרילס, לטיקטוק ולאתר'] },
-  { w: 'פוסטים', img: 'g/c-post.webp', s: 'רעיון, טקסט ועיצוב.', alt: 'פוסט בצורת קבלה', t: 'פוסט שמבינים תוך כדי גלילה.', l: ['רעיון, טקסט ועיצוב', 'פוסט אחד או קרוסלה', 'גם פליירים וסטוריז'] },
-  { w: 'סוכן שעובד בשבילכם', long: 1, img: 'g/c-agent.webp', s: 'עונה ללקוחות גם כשסגרתם.', alt: 'חנות סגורה בלילה והודעה שנכנסת ב-21:47', chat: 1, a: 'סוכן שעונה ללקוחות' },
   { w: 'אתרים', img: 'g/c-site.webp', s: 'עמוד אחד, אתר שלם או חנות.', alt: 'אתר לדוגמה על מחשב נייד', t: 'אתר שעונה על מה שהלקוח רוצה לדעת.', l: ['עמוד אחד, אתר שלם או חנות', 'טקסט, עיצוב ובנייה', 'נוח קודם כול בטלפון'] },
+  { w: 'סוכן שעובד בשבילכם', long: 1, img: 'g/c-agent.webp', s: 'עונה ללקוחות גם כשסגרתם.', alt: 'חנות סגורה בלילה והודעה שנכנסת ב-21:47', chat: 1, a: 'סוכן שעונה ללקוחות' },
+  { w: 'פוסטים', img: 'g/c-post.webp', s: 'רעיון, טקסט ועיצוב.', alt: 'פוסט בצורת קבלה', t: 'פוסט שמבינים תוך כדי גלילה.', l: ['רעיון, טקסט ועיצוב', 'פוסט אחד או קרוסלה', 'גם פליירים וסטוריז'] },
   { w: 'תלת מימד לנדל"ן', img: 'g/c-realty.webp', s: 'הבית לפני שיש בית.', alt: 'דגם תלת מימד של בית', t: 'מראים את הבית לפני שיש בית.', l: ['הדמיה של פרויקט או דירה', 'קליפ קצר לרשתות', 'תמונות לאתר ולשלט'] },
 ];
 /* every ask copies a ready message and opens the Instagram chat */
@@ -43,7 +43,7 @@ const ends = () => { const m = rail.scrollWidth - rail.clientWidth, x = Math.abs
 rail.addEventListener('keydown', e => { if (e.target !== rail) return; if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } });
 
 /* ---------- the business name, everywhere at once ---------- */
-const setName = v => { name = v; store.set('name', v); all('.biz').forEach(e => e.textContent = shown()); all('.biz3').forEach(e => e.textContent = name.trim() ? 'את ' + name.trim() : 'אתכם'); $('av2').textContent = [...shown()][0]; paintName(); };
+const setName = v => { name = v; store.set('name', v); all('.biz').forEach(e => e.textContent = shown()); all('.biz3').forEach(e => e.textContent = name.trim() ? 'את ' + name.trim() : 'אתכם'); paintName(); };
 $('name').value = name; $('name').addEventListener('input', e => setName(e.target.value)); $('name').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 
 /* ---------- agent ---------- */
@@ -58,15 +58,30 @@ $('say').onsubmit = e => { e.preventDefault(); if (busy) return; send($('msg').v
 const FILMS = [['half', 'ביקשתי מהבוט שלי חצי מחיר'], ['house', 'אתר לדוגמה: בית ליד הים'], ['garage', 'מכונאי מעולה, ויתרתי עליו'], ['lemon', 'אתר לדוגמה: משקה לימון'], ['night', 'שתי מרפאות, אותה הודעה'], ['shawarma', 'אתר לדוגמה: שווארמה'], ['bot', 'יש לכם בוט? תבדקו אותו'], ['crane', 'אתר לדוגמה: בנייה']];
 const SITES = [['w1', 'שירת הים', 'חנות e-commerce לאופנה צנועה', 'https://shirathayam.shop'], ['w2', 'AfterDay', 'קהילת עבודה לחיילים משוחררים', 'https://afterdayil.com'], ['w3', 'תיק עבודות של עיצוב גרפי'], ['w4', 'אתר לביטים'], ['w5', 'תיק עבודות אישי']];
 const clip = (f, still) => { const v = el('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'none'; v.poster = `img/v/${f}.jpg`; v.src = `img/v/${f}.mp4`; if (still) v.tabIndex = -1; return v; };
-const row = (k, t) => { const g = el('div', 'row ' + k + 's'); $('feed').append(el('h3', '', t), g); return g; }, tile = (g, k, n, tag = 'figure') => { const t = el(tag, 'tile ' + k); t.dataset.n = n; g.append(t); return t; };
-const gs = row('site', 'אתרים'); SITES.forEach(([f, t, d, u], n) => { const a = tile(gs, 'site', n, u ? 'a' : 'div'); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } a.append(pic(`img/${f}.jpg`, `מסך הבית: ${t}`, 1200, 750), el('b', '', t)); if (d) a.append(el('p', '', d)); });
-gs.tabIndex = 0; gs.setAttribute('role', 'region'); gs.setAttribute('aria-label', 'אתרים');
-const gf = row('film', 'סרטונים'); gf.tabIndex = 0; gf.setAttribute('role', 'region'); gf.setAttribute('aria-label', 'סרטונים, גלילה לצדדים');
-FILMS.forEach(([f, t], n) => { const b = tile(gf, 'film', n, 'button'), v = clip(f, 1); b.type = 'button'; b.setAttribute('aria-label', 'הפעלה: ' + t); b.append(v); b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 2l13 8-13 8z"/></svg>'); b.onclick = () => { if (v.paused) { all('#feed video').forEach(o => o !== v && o.pause()); v.play().catch(() => { }); } else v.pause(); }; v.onplay = () => b.classList.add('is'); v.onpause = () => b.classList.remove('is'); });
-/* arrows for a mouse; a finger just swipes */
-{ const h = gf.previousElementSibling, box = el('div', 'rowhead'), nav = $('prev').parentElement.cloneNode(true), [back, on] = nav.children; back.removeAttribute('id'); on.removeAttribute('id'); back.setAttribute('aria-label', 'הסרטונים הקודמים'); on.setAttribute('aria-label', 'עוד סרטונים'); h.replaceWith(box); box.append(h, nav);
-  const go = d => gf.scrollBy({ left: d * gf.firstElementChild.offsetWidth * 2, behavior: calm ? 'auto' : 'smooth' }), edge = () => { const x = Math.abs(gf.scrollLeft); back.disabled = x < 8; on.disabled = x > gf.scrollWidth - gf.clientWidth - 8; };
-  back.onclick = () => go(1); on.onclick = () => go(-1); gf.addEventListener('scroll', edge, { passive: true }); new ResizeObserver(edge).observe(gf); }
+const PLAY = 'M5 2l13 8-13 8z', STOP = 'M5 3h4v14H5zM11 3h4v14h-4z', icon = d => `<svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+/* a row that moves by itself. The browser slides it without any work while the page scrolls; a finger or a mouse takes over at once.
+   Four copies stand one after the other, so that it never ends. */
+const rows = []; let moving = !calm;
+const row = (k, t, list, make, speed) => {
+  const g = el('div', 'row ' + k + 's'), track = el('div', 'track'), head = el('div', 'rowhead'); head.append(el('h3', '', t)); $('feed').append(head, g); g.append(track); g.tabIndex = 0; g.setAttribute('role', 'region'); g.setAttribute('aria-label', t + ', גלילה לצדדים');
+  for (let c = 0; c < (calm ? 1 : 4); c++) list.forEach((x, n) => { const e = make(x, n); e.classList.add('tile', k); if (c) { e.setAttribute('aria-hidden', 'true'); e.tabIndex = -1; } track.append(e); });
+  if (calm) return head;
+  let run = null, P = 0, seen = false, over = false, busy = false, timer = 0; const N = list.length;
+  const stop = () => { if (!run) return; const s = (run.currentTime / 1000 * speed) % P; run.cancel(); run = null; g.scrollLeft -= s; };
+  const go = () => { if (run || !moving || !seen || over || busy || g.querySelector('.is')) return; P = Math.abs(track.children[N].offsetLeft - track.children[0].offsetLeft); if (!P) return; let x = Math.abs(g.scrollLeft); while (x < P * .5) x += P; while (x >= P * 1.5) x -= P; g.scrollLeft = -x; run = track.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${P}px,0,0)` }], { duration: P / speed * 1000, iterations: Infinity }); };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { busy = false; go(); }, 900); };
+  g.addEventListener('pointerdown', () => { busy = true; clearTimeout(timer); stop(); }); for (const e of ['pointerup', 'pointercancel']) g.addEventListener(e, later); g.addEventListener('scroll', () => { if (busy) later(); }, { passive: true });
+  g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = true; stop(); } }); g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { over = false; busy = false; go(); } });
+  g.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) { over = true; stop(); } }); g.addEventListener('focusout', () => { over = false; later(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? go() : stop(); }, { rootMargin: '80px' }).observe(g); addEventListener('resize', () => { if (g.w !== g.clientWidth) { g.w = g.clientWidth; stop(); go(); } });
+  rows.push({ g, go, stop }); return head;
+};
+const first = row('site', 'אתרים', SITES, ([f, t, d, u]) => { const a = el(u ? 'a' : 'div'); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } a.append(pic(`img/${f}.jpg`, `מסך הבית: ${t}`, 1200, 750), el('b', '', t)); if (d) a.append(el('p', '', d)); return a; }, 34);
+row('film', 'סרטונים', FILMS, ([f, t]) => {
+  const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'הפעלה: ' + t); b.append(pic(`img/v/${f}.jpg`, '', 540, 960)); b.insertAdjacentHTML('beforeend', icon(PLAY)); let v;
+  b.onclick = () => { if (!v) { v = clip(f, 1); b.prepend(v); v.onplay = () => { b.classList.add('is'); rows.forEach(r => r.g.contains(b) && r.stop()); }; v.onpause = () => { b.classList.remove('is'); rows.forEach(r => r.go()); }; } if (v.paused) { all('#feed video').forEach(o => o !== v && o.pause()); v.play().catch(() => { }); } else v.pause(); }; return b;
+}, 34);
+if (!calm) { const b = el('button', 'round'); b.type = 'button'; b.id = 'halt'; const set = on => { moving = on; b.innerHTML = icon(on ? STOP : PLAY); b.setAttribute('aria-label', on ? 'עצירת התנועה של העבודות' : 'הפעלת התנועה של העבודות'); rows.forEach(r => on ? r.go() : r.stop()); }; b.onclick = () => set(!moving); set(true); first.append(b); }
 $('fserv').append(...CARDS.map((c, i) => { const a = el('a', '', c.a || c.w); a.href = '#services'; a.onclick = () => setTimeout(() => flip(rail.children[i], true, false), calm ? 0 : 700); return a; }));
 
 /* ---------- the wall of phones ---------- */
@@ -88,7 +103,7 @@ all('[data-stmt]').forEach(b => { b.onclick = () => { openMenu(false); $('stmt')
 
 /* ---------- scrolling ---------- */
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const stage = document.querySelector('.stage'), card = stage.querySelector('.card'), street = shop($('street'), 'day'), dawn = shop($('dawn'), 'dawn'), steps = [...$('steps').children], raw = $('raw'), cutv = $('cut');
+const stage = document.querySelector('.stage'), card = stage.querySelector('.card'), street = shop($('street'), 'day'), dawn = shop($('dawn'), 'dawn'), say2 = $('steps'), raw = $('raw'), cutv = $('cut');
 const show = (e, o, y = 0) => { if (e.o === o) return; e.o = o; e.style.opacity = o; e.style.visibility = o > .02 ? 'visible' : 'hidden'; e.style.transform = y ? `translateY(${y}px)` : ''; };
 
 /* the browser inside Instagram changes its own viewport units while its bars slide, and the page jumps.
@@ -102,8 +117,8 @@ const measure = force => {
 };
 const place = () => {
   const y = scrollY, at = e => { const r = e.getBoundingClientRect(); return { t: r.top + y, h: r.height }; };
-  M = { top: at($('top')), how: at($('how')), wall: at($('wall')), end: at($('dawn')), stage: stage.offsetHeight, hold: document.querySelector('.hold').offsetHeight, card: card.offsetHeight, said: $('b1').offsetHeight, first: $('b0').offsetHeight };
-  $('tel').style.setProperty('--say', Math.max(...steps.map(s => s.getBoundingClientRect().height)) + 'px'); street.layout(); dawn.layout(); stage.style.setProperty('--card', M.card + 'px');
+  M = { top: at($('top')), how: at($('how')), wall: at($('wall')), end: at($('dawn')), stage: stage.offsetHeight, card: card.offsetHeight, said: $('b1').offsetHeight, first: $('b0').offsetHeight };
+  $('tel').style.setProperty('--say', say2.getBoundingClientRect().height + 'px'); street.layout(); dawn.layout(); stage.style.setProperty('--card', M.card + 'px');
   const g = street.board(), n = $('name'); if (g) Object.assign(n.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' });
   const f = street.front(), c = $('chat'); if (f) { c.style.left = f.x + f.w / 2 + 'px'; c.style.top = f.y + Math.max(10, Math.min(f.h * .16, 60)) + 'px'; }
   draw();
@@ -119,18 +134,16 @@ const hero = y => {
   show($('b1'), smooth(.21, .3, p));
   show($('ask1'), smooth(.42, .48, p), 10 * (1 - smooth(.42, .48, p))); show($('ask2'), smooth(.6, .66, p), 10 * (1 - smooth(.6, .66, p)));
   /* the white card shrinks to what it says, so that it is never an empty box */
-  const a = smooth(.12, .28, p), tall = M.first + (M.said - M.first) * a; M.tall = tall; card.style.clipPath = `inset(${Math.max(0, M.card - tall)}px 0 0 0 round 16px)`; $('head').classList.toggle('bare', y < M.top.t + M.top.h - 80);
+  const a = smooth(.12, .28, p), tall = M.first + (M.said - M.first) * a; M.tall = tall; card.style.clipPath = `inset(${Math.max(0, M.card - tall)}px 0 0 0 round 16px)`;
 };
-/* one phone, three steps: the scroll edits the video, then moves the screen on like a thumb would */
+/* one phone: while it passes on the screen, the raw clip turns into the edited one */
 const how = y => {
-  const p = clamp((y - M.how.t) / Math.max(1, M.how.h - M.hold)) * 3, cut = smooth(.25, .7, p);
+  const cut = smooth(.36, .6, clamp((y + low - M.how.t) / (low + M.how.h)));
   if (cut !== wipe) { wipe = cut; $('cut1').style.transform = `translateX(${cut * 100}%)`; $('cutin').style.transform = `translateX(${(cut - 1) * 100}%)`; cutv.style.transform = `translateX(${(1 - cut) * 100}%)`; $('cut1').style.opacity = cut > 0 && cut < 1 ? 1 : 0; $('tagv').textContent = cut > .5 ? 'אחרי העריכה' : 'לפני העריכה'; run(); }
-  const r = smooth(.86, 1.14, p) + smooth(1.86, 2.14, p); $('roll').style.transform = `translate3d(0,${-r * 100 / 3}%,0)`; $('play').style.visibility = r > .1 ? 'hidden' : 'visible';
-  steps.forEach((s, i) => { const o = (i ? smooth(i - .06, i + .03, p) : 1) * (i < 2 ? 1 - smooth(i + .87, i + .94, p) : 1); show(s, o, calm ? 0 : (p < i + .5 ? 1 : -1) * (1 - o) * 22); });
 };
 const wall = y => { if (calm) return; const p = clamp((y + high - M.wall.t) / (high + M.wall.h)); $('colA').style.transform = `translate3d(0,${-p * 34}%,0)`; $('colB').style.transform = `translate3d(0,${-34 + p * 34}%,0)`; };
 /* on a phone the bubble steps up while the opening card is on screen */
-const lift = y => { const top = M.top.t + M.top.h - y; $('bub').style.translate = innerWidth <= 1000 && top > low * .9 ? `0 ${-((M.tall || M.card) + 4)}px` : ''; };
+const lift = y => { const top = M.top.t + M.top.h - y; $('head').classList.toggle('bare', top > 80); $('bub').style.translate = innerWidth <= 1000 && top > low * .9 ? `0 ${-((M.tall || M.card) + 4)}px` : ''; };
 let asked = false;
 const draw = () => {
   asked = false; const y = scrollY, on = (m, more = 0) => y + high + more > m.t && y < m.t + m.h + more; if (!M.top) return;
