@@ -1,0 +1,26 @@
+<!doctype html><html lang=he dir=rtl><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>מציירים סרטון | LironGraphics</title><style>
+@font-face{font-family:He;font-weight:100 900;src:url(heebo-hebrew-wght-normal.woff2);unicode-range:U+590-5FF}@font-face{font-family:He;font-weight:100 900;src:url(heebo-latin-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;font:500 18px/1.55 He,sans-serif;background:#0b5561;color:#fff}main{max-width:620px;margin:auto;padding:28px 22px 70px}img.l{width:64px;display:block;margin-bottom:34px}h1{font-weight:900;font-size:clamp(38px,11vw,58px);line-height:1.02;margin:0 0 14px}h2{font-weight:900;font-size:26px;line-height:1.15;margin:46px 0 8px}p{margin:0 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;align-items:start}.two img,.two video{width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:10px;display:block}.two span{display:block;font-weight:800;font-size:16px;margin-bottom:6px}
+a.b,button{display:block;width:100%;border:0;border-radius:10px;background:#f0853a;color:#17161d;font:800 19px/1.2 He;padding:18px;text-align:center;text-decoration:none;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}pre{white-space:pre-wrap;font:500 15.5px/1.6 He;background:#17161d;border-radius:10px;padding:18px;margin:0 0 12px;max-height:330px;overflow:auto}.e{background:#f0853a;color:#17161d;border-radius:14px;padding:26px 22px;margin-top:54px}.e h2{margin-top:0}.e a{background:#17161d;color:#fff}</style>
+<main><img class=l src=logo.png alt=LironGraphics><h1>מציירים דף, מקבלים טיוטה של סרטון</h1><p>שלושה צעדים. לא צריך לדעת לצייר.</p>
+<div class=two><div><span>הדף</span><img src=page.jpg alt="דף עם שישה ציורים של פיצה"></div><div><span>הטיוטה שיצאה</span><video src=draft.mp4 autoplay muted loop playsinline></video></div></div>
+<h2>1. מציירים</h2><p>מדפיסים את הדף וממלאים עד שש משבצות. חץ ושתי מילים בכל אחת מספיקים. אין מדפסת? שש משבצות על דף רגיל יעבדו גם.</p><a class=b href=daf-tziur.pdf download>להורדת הדף</a>
+<h2>2. מצלמים ומדביקים</h2><p>פותחים שיחה חדשה ב-Claude, מעלים את הצילום ומדביקים את זה:</p><pre id=t>צירפתי צילום של דף עם עד שש משבצות. כל משבצת היא רגע אחד בסרטון קצר לעסק שלי. הפוך את הדף לסרטון.
+
+איך לקרוא את הדף:
+- סדר המשבצות הוא לפי המספרים.
+- המילים בכתב יד, החצים והשורה שמתחת לכל משבצת הם הוראות בשבילך. אל תציג אותם על המסך.
+- דלג על משבצות ריקות. אם משהו לא ברור, בחר את הפירוש הסביר ביותר והמשך בלי לשאול.
+
+מה לבנות:
+- קובץ HTML אחד שמתנגן לבד, במסך לאורך (9:16), בלי כפתורים ובלי קבצים מבחוץ.
+- כל משבצת נמשכת 2.5 שניות, ובסוף הסרטון מתחיל מחדש.
+- אל תעתיק את הקווים של הציור. בנה את מה שהתכוונתי אליו: עצמים עגולים ומבריקים בסגנון תלת ממד, עם אור, צל ורקע בצבע אחד חזק לכל רגע.
+- בכל רגע יש תנועה אחת ברורה, לפי החצים. התחלה מהירה וסיום רך.
+- העצם המרכזי תופס יותר מחצי מהרוחב, ושום דבר חשוב לא נחתך.
+
+לפני שאתה מסיים, עבור רגע אחרי רגע ובדוק שאפשר לזהות כל עצם בלי הסבר. תקן את מה שלא. בסוף כתוב לי בשורה אחת לכל משבצת מה הבנת, כדי שאוכל לתקן.</pre><button id=c>העתקת הטקסט</button>
+<h2>3. מתקנים ושומרים</h2><p>Claude כותב בסוף מה הוא הבין מכל משבצת. עונים לו מה לשנות, למשל "במשבצת 5 הקטנוע צריך להיות כחול". כשזה טוב, מקליטים את המסך.</p><p>זאת טיוטה ראשונה: בלי קול, ופשוטה יותר מהסרטון שראיתם באינסטגרם.</p>
+<div class=e><h2>רוצים שאני אעשה את זה?</h2><p>צלמו את הדף ושלחו לי בהודעה באינסטגרם. אגיד לכם מה אפשר לעשות ממנו.</p><a class=b href="https://ig.me/m/lirongraphics">לשליחת הדף</a></div></main>
+<script>c.onclick=async()=>{try{await navigator.clipboard.writeText(t.textContent);c.textContent='הועתק'}catch(e){const r=document.createRange();r.selectNodeContents(t);getSelection().removeAllRanges();getSelection().addRange(r);c.textContent='סימנתי את הטקסט, העתיקו אותו'}setTimeout(()=>c.textContent='העתקת הטקסט',2500)}</script></html>
