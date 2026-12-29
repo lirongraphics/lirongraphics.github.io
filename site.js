@@ -5,8 +5,10 @@
 const free = t => { t = t && (t.nodeType === 1 ? t : t.parentElement); return !!t && !!t.closest('input, textarea, [contenteditable], .ok'); };
 for (const e of ['copy', 'cut', 'selectstart', 'dragstart']) document.addEventListener(e, v => { if (!free(v.target)) v.preventDefault(); });
 
-/* visits: Umami, without cookies. Paste the website id here to turn it on; empty = nothing is loaded or sent */
-const ID = '';
+/* visits: Umami, without cookies. An empty id turns it off.
+   Opening the site once with ?me stops counting this browser (Liron's own visits); ?me=0 counts it again */
+try { const me = new URLSearchParams(location.search).get('me'); if (me !== null) me === '0' ? localStorage.removeItem('umami.disabled') : localStorage.setItem('umami.disabled', '1'); } catch { }
+const ID = '224c040a-e44e-4772-8c44-cf1110832176';
 if (ID && location.hostname === 'lirongraphics.github.io') {
   const s = document.createElement('script');
   Object.assign(s, { src: 'https://cloud.umami.is/script.js', defer: true });
